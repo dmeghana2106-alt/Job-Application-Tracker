@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerTrack | Job Application Manager</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2 class="logo">CareerTrack<span>.</span></h2>
+
+        <p class="menu-title">MENU</p>
+
+        <a href="/" class="nav-link active">▦ Dashboard</a>
+        <a href="#applications" class="nav-link">▤ Applications</a>
+        <a href="#add-application" class="nav-link">＋ Add Application</a>
+
+        <div class="sidebar-bottom">
+            <p>YOUR CAREER JOURNEY</p>
+            <h3>Stay organized.</h3>
+            <small>Every application brings you closer to your goal.</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your job search overview.</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">U</div>
+                <span>My Workspace</span>
+            </div>
+        </header>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Applications</p>
+                <h2 id="totalJobs">0</h2>
+                <small>All submitted applications</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Applied</p>
+                <h2 id="appliedCount">0</h2>
+                <small>Applications submitted</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Interviews</p>
+                <h2 id="interviewCount">0</h2>
+                <small>Interview opportunities</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Selected</p>
+                <h2 id="selectedCount">0</h2>
+                <small>Successful applications</small>
+            </div>
+
+        </section>
+
+        <section class="panel" id="add-application">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Add New Application</h2>
+                    <p>Keep track of every opportunity.</p>
+                </div>
+            </div>
+
+            <form id="jobForm">
+
+                <input type="text" id="company"
+                       placeholder="Company Name" required>
+
+                <input type="text" id="role"
+                       placeholder="Job Role" required>
+
+                <input type="text" id="location"
+                       placeholder="Location">
+
+                <select id="status">
+                    <option value="Applied">Applied</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Selected">Selected</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+
+                <button type="submit" class="primary-btn">
+                    + Add Application
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="panel" id="applications">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Applications</h2>
+                    <p>Manage and monitor your job applications.</p>
+                </div>
+            </div>
+
+            <div class="search-box">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search by company or job role..."
+    >
+</div>
+<div class="filter-box">
+    <select id="statusFilter">
+        <option value="All">All Applications</option>
+        <option value="Applied">Applied</option>
+        <option value="Interview">Interview</option>
+        <option value="Selected">Selected</option>
+        <option value="Rejected">Rejected</option>
+    </select>
+</div>
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Company</th>
+                            <th>Job Role</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="jobList"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+            CareerTrack © 2026 | Job Application Management System
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

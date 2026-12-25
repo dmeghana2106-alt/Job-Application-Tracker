@@ -1,4 +1,4 @@
-from flask import Flask, request
+from flask import Flask, request, render_template
 from flask_sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
@@ -19,9 +19,10 @@ class Job(db.Model):
     status = db.Column(db.String(50), default="Applied")
 
 
+# Display Dashboard
 @app.route("/")
 def home():
-    return "Welcome to Job Application Tracker!"
+    return render_template("index.html")
 
 
 # View all jobs
@@ -44,7 +45,7 @@ def view_jobs():
     }
 
 
-# Step 21: Add Job API
+# Add Job API
 @app.route("/add-job", methods=["POST"])
 def add_job():
     data = request.get_json()
@@ -74,7 +75,6 @@ def update_job(job_id):
         return {"error": "Job not found"}, 404
 
     data = request.get_json()
-
     job.status = data["status"]
 
     db.session.commit()
@@ -86,7 +86,7 @@ def update_job(job_id):
     }
 
 
-# Step 41: Delete Job API
+# Delete Job API
 @app.route("/delete-job/<int:job_id>", methods=["DELETE"])
 def delete_job(job_id):
     job = db.session.get(Job, job_id)

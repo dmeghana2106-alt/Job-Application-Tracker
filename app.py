@@ -24,6 +24,7 @@ def home():
     return "Welcome to Job Application Tracker!"
 
 
+# View all jobs
 @app.route("/jobs")
 def view_jobs():
     jobs = Job.query.all()
@@ -62,6 +63,9 @@ def add_job():
         "message": "Job application added successfully!",
         "company": new_job.company_name
     }, 201
+
+
+# Update Job API
 @app.route("/update-job/<int:job_id>", methods=["PUT"])
 def update_job(job_id):
     job = db.session.get(Job, job_id)
@@ -80,6 +84,24 @@ def update_job(job_id):
         "company": job.company_name,
         "new_status": job.status
     }
+
+
+# Step 41: Delete Job API
+@app.route("/delete-job/<int:job_id>", methods=["DELETE"])
+def delete_job(job_id):
+    job = db.session.get(Job, job_id)
+
+    if job is None:
+        return {"error": "Job not found"}, 404
+
+    db.session.delete(job)
+    db.session.commit()
+
+    return {
+        "message": "Job application deleted successfully!",
+        "company": job.company_name
+    }
+
 
 if __name__ == "__main__":
     with app.app_context():

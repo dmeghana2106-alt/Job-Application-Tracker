@@ -139,3 +139,11 @@ Through this project, I gained practical experience in:
 **D. Meghana**
 
 GitHub: https://github.com/dmeghana2106-alt
+
+## Application Screenshots
+
+### 1. CareerTrack Dashboard
+![CareerTrack Dashboard](CareerTrack-Screenshots/dashboard.png)
+
+### 2. Job Applications
+![Job Applications](CareerTrack-Screenshots/application.png)

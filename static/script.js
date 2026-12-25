@@ -37,10 +37,15 @@ async function loadJobs() {
             row.appendChild(cell);
         });
 
-        // Status
-        const statusCell = document.createElement("td");
-        statusCell.textContent = job.status;
-        row.appendChild(statusCell);
+        // Status Badge
+const statusCell = document.createElement("td");
+
+const statusBadge = document.createElement("span");
+statusBadge.textContent = job.status;
+statusBadge.className = "status-badge " + job.status.toLowerCase();
+
+statusCell.appendChild(statusBadge);
+row.appendChild(statusCell);
 
         // Action buttons
         const actionCell = document.createElement("td");
@@ -182,22 +187,6 @@ document.getElementById("searchInput").addEventListener("input", filterApplicati
 
 // Filter event
 document.getElementById("statusFilter").addEventListener("change", filterApplications);
-// Search applications
-document.getElementById("searchInput").addEventListener("input", function() {
-    const searchValue = this.value.toLowerCase();
 
-    const rows = document.querySelectorAll("#jobList tr");
-
-    rows.forEach(row => {
-        const company = row.cells[1].textContent.toLowerCase();
-        const role = row.cells[2].textContent.toLowerCase();
-
-        if (company.includes(searchValue) || role.includes(searchValue)) {
-            row.style.display = "";
-        } else {
-            row.style.display = "none";
-        }
-    });
-});
 // Load applications when dashboard opens
 loadJobs();

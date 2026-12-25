@@ -318,3 +318,36 @@ footer {
         flex-direction: column;
     }
 }
+/* Professional Application Status Badges */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Applied - Blue */
+.status-badge.applied {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* Interview - Orange */
+.status-badge.interview {
+    background-color: #ffedd5;
+    color: #c2410c;
+}
+
+/* Selected - Green */
+.status-badge.selected {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+/* Rejected - Red */
+.status-badge.rejected {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}

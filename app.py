@@ -48,13 +48,37 @@ def view_jobs():
 # Add Job API
 @app.route("/add-job", methods=["POST"])
 def add_job():
-    data = request.get_json()
+    data = request.get_json(silent=True)
 
+    # Check whether valid JSON data was received
+    if not isinstance(data, dict):
+        return {"error": "Invalid request data"}, 400
+
+    company_name = data.get("company_name", "").strip()
+    job_role = data.get("job_role", "").strip()
+    location = data.get("location", "").strip()
+    status = data.get("status", "Applied").strip()
+
+    # Validate company name
+    if not company_name:
+        return {"error": "Company name is required"}, 400
+
+    # Validate job role
+    if not job_role:
+        return {"error": "Job role is required"}, 400
+
+    # Validate status
+    allowed_statuses = ["Applied", "Interview", "Selected", "Rejected"]
+
+    if status not in allowed_statuses:
+        return {"error": "Invalid application status"}, 400
+
+    # Create new job application
     new_job = Job(
-        company_name=data["company_name"],
-        job_role=data["job_role"],
-        location=data.get("location"),
-        status=data.get("status", "Applied")
+        company_name=company_name,
+        job_role=job_role,
+        location=location,
+        status=status
     )
 
     db.session.add(new_job)
@@ -74,9 +98,19 @@ def update_job(job_id):
     if job is None:
         return {"error": "Job not found"}, 404
 
-    data = request.get_json()
-    job.status = data["status"]
+    data = request.get_json(silent=True)
 
+    if not isinstance(data, dict):
+        return {"error": "Invalid request data"}, 400
+
+    new_status = data.get("status")
+
+    allowed_statuses = ["Applied", "Interview", "Selected", "Rejected"]
+
+    if new_status not in allowed_statuses:
+        return {"error": "Invalid application status"}, 400
+
+    job.status = new_status
     db.session.commit()
 
     return {
